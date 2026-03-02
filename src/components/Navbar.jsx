@@ -113,7 +113,7 @@ const Navbar = () => {
           className="flex items-center gap-1.5 sm:gap-2 font-bold text-base sm:text-xl hover:text-blue-600 transition-colors"
           style={{ color: isDark ? '#f9fafb' : '#111827' }}
         >
-          <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-1.5 sm:p-2 rounded-lg shadow-md">
+          <div className="bg-linear-to-br from-blue-600 to-blue-700 p-1.5 sm:p-2 rounded-lg shadow-md">
             <Search className="text-white w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <span>CampusClaim</span>
