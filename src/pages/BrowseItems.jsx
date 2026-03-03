@@ -67,11 +67,11 @@ const BrowseItems = () => {
     <div style={{ background: isDark ? '#111827' : 'linear-gradient(to bottom, #ffffff, #f0f9ff)', color: isDark ? '#f9fafb' : '#111827' }} className="min-h-screen transition-colors duration-200">
       <Navbar />
       
-      <main className="max-w-7xl mx-auto px-6 py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <div>
-            <h1 className="text-4xl font-extrabold tracking-tight mb-2">Community Feed</h1>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Community Feed</h1>
             <p className="text-gray-500 font-medium">Browse all lost and found reports at SASTRA</p>
           </div>
           
@@ -151,7 +151,7 @@ const BrowseItems = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all border ${
+              className={`px-3 sm:px-5 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all border ${
                 selectedCategory === cat 
                   ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30' 
                   : 'bg-gray-800 dark:bg-gray-800 text-white border-gray-700 dark:border-gray-700 hover:border-blue-500'
@@ -168,7 +168,7 @@ const BrowseItems = () => {
             <button
               key={status}
               onClick={() => setSelectedStatus(status)}
-              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all border ${
+              className={`px-3 sm:px-5 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all border ${
                 selectedStatus === status
                   ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30'
                   : 'bg-gray-800 dark:bg-gray-800 text-white border-gray-700 dark:border-gray-700 hover:border-blue-500'

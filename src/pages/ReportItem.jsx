@@ -119,7 +119,7 @@ const ReportItem = () => {
     <div style={pageStyle} className="min-h-screen flex flex-col transition-colors duration-200">
       <Navbar />
 
-      <div className="flex-1 px-4 py-12">
+      <div className="flex-1 px-4 py-8 sm:py-12">
         <div className="max-w-2xl mx-auto">
           {/* Header */}
           <button
@@ -130,7 +130,7 @@ const ReportItem = () => {
             Back
           </button>
 
-          <h1 style={{ color: isDark ? '#f9fafb' : '#111827' }} className="text-4xl font-bold mb-2">
+          <h1 style={{ color: isDark ? '#f9fafb' : '#111827' }} className="text-3xl sm:text-4xl font-bold mb-2">
             Report an Item
           </h1>
           <p style={{ color: isDark ? '#d1d5db' : '#6b7280' }} className="text-lg mb-8">
@@ -146,13 +146,13 @@ const ReportItem = () => {
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} style={formContainerStyle} className="border rounded-2xl p-8 transition-colors duration-200">
+          <form onSubmit={handleSubmit} style={formContainerStyle} className="border rounded-2xl p-4 sm:p-8 transition-colors duration-200">
             {/* Item Status */}
             <div className="mb-8">
               <label style={labelStyle} className="block text-sm font-bold uppercase mb-4">
                 Item Status
               </label>
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="radio"

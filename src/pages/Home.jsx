@@ -65,7 +65,7 @@ const Home = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <div style={heroStyle} className="flex-1 flex items-center justify-center px-4 py-20 transition-colors duration-200">
+      <div style={heroStyle} className="flex-1 flex items-center justify-center px-4 py-12 sm:py-20 transition-colors duration-200">
         <div className="max-w-4xl w-full text-center">
           {/* Icon */}
           <div className="flex justify-center mb-8 animate-bounce">
@@ -75,12 +75,12 @@ const Home = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 style={headingStyle} className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+          <h1 style={headingStyle} className="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 tracking-tight">
             Find Your Campus <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">Items</span>
           </h1>
 
           {/* Subheading */}
-          <p style={textStyle} className="text-lg md:text-xl mb-12 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p style={textStyle} className="text-base sm:text-lg md:text-xl mb-12 font-medium max-w-2xl mx-auto leading-relaxed">
             Lost something on campus? Report and browse found items from your college community. Get connected with people who found your belongings.
           </p>
 
@@ -123,18 +123,18 @@ const Home = () => {
           )}
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
-            <div style={featureCardStyle} className="p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-16 sm:mt-20">
+            <div style={featureCardStyle} className="p-6 sm:p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
               <div className="text-5xl mb-4">🔍</div>
               <h3 style={headingStyle} className="font-bold text-lg mb-3">Search Easily</h3>
               <p style={textStyle} className="text-sm leading-relaxed">Browse and search for lost and found items across campus with powerful filters</p>
             </div>
-            <div style={featureCardStyle} className="p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
+            <div style={featureCardStyle} className="p-6 sm:p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
               <div className="text-5xl mb-4">📋</div>
               <h3 style={headingStyle} className="font-bold text-lg mb-3">Report Items</h3>
               <p style={textStyle} className="text-sm leading-relaxed">Post detailed information about items you found or lost on campus instantly</p>
             </div>
-            <div style={featureCardStyle} className="p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
+            <div style={featureCardStyle} className="p-6 sm:p-8 rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 border">
               <div className="text-5xl mb-4">👥</div>
               <h3 style={headingStyle} className="font-bold text-lg mb-3">Community</h3>
               <p style={textStyle} className="text-sm leading-relaxed">Connect with students and recover your belongings through our network</p>
@@ -161,7 +161,7 @@ const Home = () => {
 
       {/* Footer */}
       <footer style={footerStyle} className="text-white py-12 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div>
               <h3 className="font-bold text-lg mb-4">CampusClaim</h3>

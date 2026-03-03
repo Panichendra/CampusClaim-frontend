@@ -50,7 +50,7 @@ const ItemDetails = () => {
   return (
     <div style={{ background: isDark ? '#111827' : 'linear-gradient(to bottom, #ffffff, #f0f9ff)', color: isDark ? '#f9fafb' : '#111827' }} className="min-h-screen transition-colors duration-200">
       <Navbar />
-      <div className="max-w-6xl mx-auto px-6 py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Navigation Header */}
         <button 
           onClick={() => navigate(-1)} 
@@ -59,7 +59,7 @@ const ItemDetails = () => {
           <ArrowLeft size={20} /> Back
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-start">
           {/* Image Gallery Section */}
           <div className="space-y-6">
             <div className={`aspect-square rounded-[2rem] overflow-hidden border-4 transition-colors ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-white shadow-2xl'}`}>
@@ -95,7 +95,7 @@ const ItemDetails = () => {
           </div>
 
           {/* Details Content Section */}
-          <div className={`p-10 rounded-[2.5rem] border ${isDark ? 'bg-gray-800 border-gray-700 shadow-blue-900/10' : 'bg-white border-gray-100 shadow-2xl shadow-blue-100/50'}`}>
+          <div className={`p-5 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border ${isDark ? 'bg-gray-800 border-gray-700 shadow-blue-900/10' : 'bg-white border-gray-100 shadow-2xl shadow-blue-100/50'}`}>
             <div className="flex flex-wrap items-center gap-4 mb-8">
               <span className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg ${
                 item.itemStatus === 'lost' ? 'bg-red-500 text-white' : 'bg-green-500 text-white'
@@ -108,7 +108,7 @@ const ItemDetails = () => {
               </div>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-tight">{item.itemName}</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 tracking-tight leading-tight break-words">{item.itemName}</h1>
             <p className="text-gray-500 dark:text-gray-400 text-lg leading-relaxed mb-10 font-medium">
               {item.description}
             </p>
@@ -151,7 +151,7 @@ const ItemDetails = () => {
             <div className="mt-12 flex flex-col sm:flex-row gap-4">
               <a 
                 href={`tel:${item.contactPhone}`}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl  transition-all flex items-center justify-center gap-3 active:scale-95"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black py-5 px-4 rounded-2xl transition-all flex items-center justify-center gap-3 active:scale-95 text-sm sm:text-base break-all"
               >
                 <Phone size={24} />
                 Contact: {item.contactPhone}

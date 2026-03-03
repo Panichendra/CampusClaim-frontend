@@ -48,13 +48,13 @@ const Dashboard = () => {
   return (
     <div style={{ background: isDark ? '#111827' : 'linear-gradient(to bottom, #ffffff, #f0f9ff)', color: isDark ? '#f9fafb' : '#111827' }} className="min-h-screen transition-colors duration-200">
       <Navbar />
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
           <div>
-            <h1 className="text-4xl font-black tracking-tight mb-2">My Dashboard</h1>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2">My Dashboard</h1>
             <p className="text-gray-500 font-medium">Manage and track your reported items</p>
           </div>
-          <Link to="/report-item" className="bg-blue-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2">
+          <Link to="/report-item" className="bg-blue-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-blue-700 transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
             <Package size={20} /> Report New Item
           </Link>
         </div>
@@ -73,7 +73,7 @@ const Dashboard = () => {
             {myItems.map((item) => (
               <div 
                 key={item._id} 
-                className={`p-6 rounded-[2rem] border flex flex-col md:flex-row gap-6 items-center transition-all ${
+                className={`p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border flex flex-col md:flex-row gap-5 sm:gap-6 items-center transition-all ${
                   isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100 shadow-sm'
                 }`}
               >
@@ -108,10 +108,10 @@ const Dashboard = () => {
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                   <Link 
                     to={`/items/${item._id}`} 
-                    className="p-3 bg-gray-800 dark:bg-gray-700 text-white hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white rounded-xl transition-colors"
+                    className="p-3 bg-gray-800 dark:bg-gray-700 text-white hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white rounded-xl transition-colors flex items-center justify-center"
                   >
                     <ExternalLink size={20} />
                   </Link>
@@ -119,7 +119,7 @@ const Dashboard = () => {
                     <button 
                       onClick={() => handleFoundIt(item._id)}
                       disabled={deleting === item._id}
-                      className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white font-bold py-3 px-5 rounded-xl flex items-center gap-2 transition-all active:scale-95 shadow-md disabled:cursor-not-allowed"
+                      className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md disabled:cursor-not-allowed"
                     >
                       <CheckCircle size={18} /> {deleting === item._id ? 'Resolving...' : 'Found it!'}
                     </button>

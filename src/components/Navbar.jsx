@@ -1,23 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Search, Moon, Sun, LayoutDashboard, UserCircle2 } from 'lucide-react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Search, Moon, Sun, LayoutDashboard, UserCircle2, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useDarkMode } from '../context/DarkModeContext';
 import { useTheme } from '../context/ThemeContext';
 import api from '../api/axios';
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const token = localStorage.getItem('token');
   const { isDark, toggleDarkMode } = useDarkMode();
   const { switchTheme } = useTheme();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [profileData, setProfileData] = useState(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const profileRef = useRef(null);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
+    setIsMobileMenuOpen(false);
     navigate('/login');
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
   };
 
   const handleThemeToggle = () => {
@@ -82,6 +89,10 @@ const Navbar = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showProfileMenu]);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
   const navStyle = {
     background: isDark ? '#1f2937' : 'linear-gradient(to right, #ffffff, #eff6ff, #dbeafe)',
@@ -254,7 +265,7 @@ const Navbar = () => {
 
           {/* Auth Buttons */}
           {!token ? (
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden sm:flex items-center gap-2 sm:gap-3">
               <Link 
                 to="/login" 
                 className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 font-semibold px-3 sm:px-6 py-1.5 sm:py-2 rounded-lg transition-colors text-xs sm:text-base"
@@ -269,8 +280,108 @@ const Navbar = () => {
               </Link>
             </div>
           ) : null}
+
+          <button
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            style={toggleBtnStyle}
+            className="md:hidden p-1.5 sm:p-2 rounded-lg hover:opacity-75 transition-opacity"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            title={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMobileMenuOpen ? (
+              <X className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: isDark ? '#f9fafb' : '#111827' }} />
+            ) : (
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: isDark ? '#f9fafb' : '#111827' }} />
+            )}
+          </button>
         </div>
       </div>
+
+      {isMobileMenuOpen && (
+        <div
+          className="md:hidden border-t px-3 pb-3"
+          style={{ borderTopColor: isDark ? '#374151' : '#bfdbfe' }}
+        >
+          <div className="pt-3 flex flex-col gap-2">
+            <NavLink
+              to="/browse"
+              onClick={closeMobileMenu}
+              className={({ isActive }) =>
+                `px-3 py-2 rounded-lg font-medium transition-colors ${isActive ? 'font-bold' : ''}`
+              }
+              style={({ isActive }) => ({
+                ...(isActive ? activeLinkStyle : linkStyle),
+                backgroundColor: isDark
+                  ? isActive ? '#111827' : 'transparent'
+                  : isActive ? '#eff6ff' : 'transparent',
+              })}
+            >
+              Browse Items
+            </NavLink>
+
+            <NavLink
+              to={token ? '/report-item' : '/register'}
+              onClick={closeMobileMenu}
+              className={({ isActive }) =>
+                `px-3 py-2 rounded-lg font-medium transition-colors ${isActive ? 'font-bold' : ''}`
+              }
+              style={({ isActive }) => ({
+                ...(isActive ? activeLinkStyle : linkStyle),
+                backgroundColor: isDark
+                  ? isActive ? '#111827' : 'transparent'
+                  : isActive ? '#eff6ff' : 'transparent',
+              })}
+            >
+              Report Item
+            </NavLink>
+
+            {token && (
+              <NavLink
+                to="/dashboard"
+                onClick={closeMobileMenu}
+                className={({ isActive }) =>
+                  `px-3 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${isActive ? 'font-bold' : ''}`
+                }
+                style={({ isActive }) => ({
+                  ...(isActive ? activeLinkStyle : linkStyle),
+                  backgroundColor: isDark
+                    ? isActive ? '#111827' : 'transparent'
+                    : isActive ? '#eff6ff' : 'transparent',
+                })}
+              >
+                <LayoutDashboard size={16} />
+                Dashboard
+              </NavLink>
+            )}
+
+            {!token ? (
+              <div className="pt-2 grid grid-cols-2 gap-2">
+                <Link
+                  to="/login"
+                  onClick={closeMobileMenu}
+                  className="border-2 border-blue-600 text-blue-600 text-center font-semibold px-3 py-2 rounded-lg transition-colors text-sm"
+                >
+                  Log In
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={closeMobileMenu}
+                  className="bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold px-3 py-2 rounded-lg transition-colors text-sm"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            ) : (
+              <button
+                onClick={handleLogout}
+                className="mt-2 w-full bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg transition-colors text-sm"
+              >
+                Log Out
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
