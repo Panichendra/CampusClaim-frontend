@@ -80,7 +80,7 @@ const Dashboard = () => {
                 {/* Small Preview Image */}
                 <div className="w-full md:w-32 h-32 rounded-2xl overflow-hidden bg-gray-100 flex-shrink-0">
                   {item.images && item.images.length > 0 ? (
-                    <img src={`${BASE_URL}${item.images[0]}`} alt="" className="w-full h-full object-cover" />
+                    <img src={item.images[0].startsWith('http') ? item.images[0] : `${BASE_URL}${item.images[0]}`} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <div className="h-full flex items-center justify-center text-gray-300"><Package size={32} /></div>
                   )}

@@ -207,7 +207,7 @@ const BrowseItems = () => {
                 <div className="relative w-full h-48 bg-gray-200 dark:bg-gray-700 overflow-hidden">
                   {item.images && item.images.length > 0 ? (
                     <img 
-                      src={`${BASE_URL}${item.images[0]}`}
+                      src={item.images[0].startsWith('http') ? item.images[0] : `${BASE_URL}${item.images[0]}`}
                       alt={item.itemName}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

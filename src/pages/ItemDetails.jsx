@@ -65,7 +65,7 @@ const ItemDetails = () => {
             <div className={`aspect-square rounded-[2rem] overflow-hidden border-4 transition-colors ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-white shadow-2xl'}`}>
               {item.images && item.images.length > 0 ? (
                 <img 
-                  src={`${BASE_URL}${item.images[activeImage]}`} 
+                  src={item.images[activeImage].startsWith('http') ? item.images[activeImage] : `${BASE_URL}${item.images[activeImage]}`} 
                   alt={item.itemName} 
                   className="w-full h-full object-cover animate-in fade-in duration-500" 
                 />
@@ -87,7 +87,7 @@ const ItemDetails = () => {
                       activeImage === idx ? 'border-blue-600 scale-105' : 'border-transparent opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img src={`${BASE_URL}${img}`} alt="thumbnail" className="w-full h-full object-cover" />
+                    <img src={img.startsWith('http') ? img : `${BASE_URL}${img}`} alt="thumbnail" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
